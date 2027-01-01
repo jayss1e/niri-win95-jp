@@ -1,0 +1,23 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": { "type": "raw", "source": "@DIR@/fastfetch/windows.kitty", "width": 36, "height": 18, "padding": { "top": 1, "left": 0, "right": 1 } },
+  "display": { "separator": "  ", "color": { "keys": "white", "title": "white", "output": "bright_white" } },
+  "modules": [
+    "break",
+    { "type": "custom", "format": "\u001b[37mMicrosoft(R) Windows 95" },
+    { "type": "custom", "format": "\u001b[37m(C)Copyright Microsoft Corp 1981-1995." },
+    "break",
+    { "type": "custom", "format": "\u001b[37m■━━━━━━ システム情報 ━━━━━━■" },
+    { "type": "os", "key": "  本体      ", "format": "{name} {arch}" },
+    { "type": "kernel", "key": "  カーネル  ", "format": "{release}" },
+    { "type": "wm", "key": "  画面      ", "format": "{pretty-name} {version}" },
+    { "type": "packages", "key": "  ソフト    ", "format": "{all}" },
+    { "type": "cpu", "key": "  ＣＰＵ    ", "format": "{name}" },
+    { "type": "gpu", "key": "  映像      ", "format": "{name}" },
+    { "type": "memory", "key": "  メモリ    ", "format": "{used} / {total}" },
+    { "type": "disk", "key": "  ディスク  ", "folders": "/", "format": "{size-used} / {size-total}" },
+    { "type": "uptime", "key": "  稼働時間  ", "format": "{days}日 {hours}時間 {minutes}分" },
+    { "type": "battery", "key": "  電池      ", "format": "{capacity} {status}" },
+    { "type": "custom", "format": "\u001b[37m■━━━━━━━━━━━━━━━━━━━━━━━━━━■" }
+  ]
+}

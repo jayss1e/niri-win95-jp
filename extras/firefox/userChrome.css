@@ -1,0 +1,56 @@
+/* Windows 95 look for the Firefox window. It does not touch web pages. */
+:root {
+  --w: #ffffff; --l: #dfdfdf; --g: #c0c0c0; --s: #808080; --k: #000000; --azul: #000080;
+  --alza: inset -1px -1px var(--k), inset 1px 1px var(--w), inset -2px -2px var(--s), inset 2px 2px var(--l);
+  --hunde: inset 1px 1px var(--s), inset -1px -1px var(--w), inset 2px 2px var(--k), inset -2px -2px var(--l);
+  --toolbox-background-color: var(--g) !important; --toolbox-background-color-inactive: var(--g) !important;
+  --toolbox-text-color: #000 !important; --toolbox-text-color-inactive: #000 !important;
+  --toolbar-background-color: var(--g) !important; --toolbar-text-color: #000 !important; --toolbar-bgcolor: var(--g) !important; --toolbar-color: #000 !important;
+  --toolbar-color-scheme: light !important; --toolbarbutton-border-radius: 0 !important; --tab-border-radius: 0 !important;
+  --toolbar-field-background-color: #fff !important; --toolbar-field-color: #000 !important; --toolbar-field-focus-background-color: #fff !important; --toolbar-field-focus-color: #000 !important;
+  --arrowpanel-background: var(--g) !important; --arrowpanel-color: #000 !important; --arrowpanel-border-color: #000 !important; --arrowpanel-border-radius: 0 !important; --panel-border-radius: 0 !important;
+  --urlbarView-background-color-selected: var(--azul) !important; --urlbarView-text-color-selected: #fff !important;
+  --focus-outline-color: #000 !important;
+}
+#navigator-toolbox, #navigator-toolbox *, #sidebar-main, menupopup, panel { font-family: "Liberation Sans", sans-serif !important; }
+#navigator-toolbox, #sidebar-main, #sidebar-box { color-scheme: light !important; background: var(--g) !important; color: #000 !important; }
+#navigator-toolbox { border-bottom: 1px solid var(--s) !important; }
+#browser, body, #main-window { background-color: var(--g) !important; }
+#nav-bar, #PersonalToolbar, #TabsToolbar, #toolbar-menubar { background: var(--g) !important; color: #000 !important; border-radius: 0 !important; }
+#nav-bar { border-top: 1px solid var(--w) !important; box-shadow: none !important; }
+#PersonalToolbar { border-top: 1px solid var(--s) !important; box-shadow: inset 0 1px var(--w) !important; }
+
+/* Pestañas */
+.tab-background { border-radius: 0 !important; margin-block: 3px 0 !important; outline: none !important; border: none !important;
+  background: var(--g) !important; box-shadow: inset 1px 1px var(--w), inset -1px 0 var(--k), inset -2px 0 var(--s), inset 2px 2px var(--l) !important; }
+.tabbrowser-tab[selected] .tab-background, .tabbrowser-tab[multiselected] .tab-background { margin-block-start: 0 !important; }
+.tab-content, .tab-label { color: #000 !important; }
+.tabbrowser-tab[selected] .tab-label { font-weight: bold !important; }
+.tab-close-button { border-radius: 0 !important; }
+
+/* Botones: lisos, y con relieve al pasar o presionar */
+toolbarbutton, .toolbarbutton-1, .toolbarbutton-icon, .toolbarbutton-badge-stack, .toolbarbutton-text, .bookmark-item { border-radius: 0 !important; }
+#nav-bar .toolbarbutton-1:not([disabled]):hover > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack), #TabsToolbar .toolbarbutton-1:not([disabled]):hover > .toolbarbutton-icon, #PersonalToolbar .bookmark-item:hover {
+  background: var(--g) !important; box-shadow: var(--alza) !important; }
+#nav-bar .toolbarbutton-1:is([open], [checked], :active):not([disabled]) > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack), #PersonalToolbar .bookmark-item:is([open], :active) {
+  background: var(--l) !important; box-shadow: var(--hunde) !important; }
+
+/* Dirección hundida, como caja de texto */
+.urlbar-background, #searchbar { background: #fff !important; border: none !important; border-radius: 0 !important; outline: none !important; box-shadow: var(--hunde) !important; }
+.urlbar-input, #urlbar, .searchbar-textbox { color: #000 !important; color-scheme: light !important; }
+#urlbar *, #identity-box, .identity-box-button { border-radius: 0 !important; }
+.urlbarView { color: #000 !important; }
+.urlbarView-row[selected] > .urlbarView-row-inner, .urlbarView-row-inner[selected] { background: var(--azul) !important; color: #fff !important; }
+.urlbarView-row[selected] *, .urlbarView-row-inner[selected] * { color: #fff !important; }
+
+/* Menús y paneles */
+menupopup, panel { --panel-background: var(--g) !important; --panel-background-color: var(--g) !important; --panel-color: #000 !important; --panel-text-color: #000 !important; --panel-border-color: #000 !important; --panel-border-radius: 0 !important; --panel-shadow: var(--alza) !important; color-scheme: light !important; color: #000 !important; }
+menupopup :is(menu, menuitem), .subviewbutton { border-radius: 0 !important; }
+menupopup > :is(menu, menuitem)[_moz-menuactive]:not([disabled]), .subviewbutton:not([disabled]):hover { background: var(--azul) !important; color: #fff !important; }
+#urlbar :is(.searchmode-switcher, .urlbar-page-action, .identity-box-button), .searchmode-switcher, #urlbar .searchmode-switcher * { border-radius: 0 !important; }
+.searchmode-switcher { background: var(--g) !important; box-shadow: var(--alza) !important; color: #000 !important; }
+
+/* Minimizar, maximizar y cerrar */
+.titlebar-button { appearance: none !important; background-color: var(--g) !important; box-shadow: var(--alza) !important; border-radius: 0 !important; padding: 0 3px !important; margin: 0 1px !important; height: 20px !important; min-height: 0 !important; align-self: center !important; color: #000 !important; }
+.titlebar-button:active { box-shadow: var(--hunde) !important; }
+.titlebar-button > .toolbarbutton-icon { appearance: none !important; background-color: transparent !important; background-size: 12px !important; box-shadow: none !important; width: 16px !important; height: 16px !important; stroke: #000 !important; }

@@ -1,0 +1,26 @@
+# MS-DOS prompt on a PC-98: the hard disk was A:, and Shinonome draws the backslash as a yen sign,
+# just like Japanese fonts did.
+format = "$directory$git_branch$git_status$cmd_duration$character"
+add_newline = true
+[directory]
+format = '[A:$path]($style)'
+style = "white"
+home_symbol = '\WINDOWS'
+truncation_symbol = '\..\'
+truncation_length = 4
+[directory.substitutions]
+"/" = '\'
+[git_branch]
+format = "[ <$branch>]($style)"
+style = "cyan"
+[git_status]
+format = "[ $all_status$ahead_behind]($style)"
+style = "yellow"
+[cmd_duration]
+format = "[ ($duration)]($style)"
+style = "bright-black"
+[character]
+format = "$symbol"
+success_symbol = "[>](white)"
+error_symbol = "[>](white)"
+vimcmd_symbol = "[<](white)"

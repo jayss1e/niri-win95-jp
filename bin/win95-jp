@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# win95-jp start | wallpaper [name] | wallpapers | power
+set -u
+DIR=$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)
+STATE=${XDG_STATE_HOME:-$HOME/.local/state}/win95-jp
+mkdir -p "$STATE"
+names() { find "$DIR/wallpapers" -maxdepth 1 -name '*@*.png' -printf '%f\n' | sed 's/@.*//' | sort -u; }
+apply() {   # each monitor gets the file closest to its shape
+    local args
+    mapfile -t args < <(niri msg -j outputs | python3 -c '
+import glob, json, os, sys
+d, n = sys.argv[1:]
+files = {tuple(map(int, f.rsplit("@", 1)[1][:-4].split("x"))): f for f in glob.glob(f"{glob.escape(d)}/{n}@*.png")}
+for name, o in json.load(sys.stdin).items():
+    l = o.get("logical")
+    if not l: continue
+    w, h = l["width"] * l["scale"], l["height"] * l["scale"]
+    best = min(files, key=lambda s: (abs(s[0] / s[1] - w / h), abs(s[0] - w)))
+    print("-o", name, "-i", files[best], "-m", "fill", sep="\n")' "$DIR/wallpapers" "$1")
+    [ ${#args[@]} -gt 0 ] || { echo "win95-jp: no outputs found" >&2; return 1; }
+    pkill -u "$UID" -x swaybg; setsid -f swaybg "${args[@]}" >/dev/null 2>&1
+}
+case "${1:-}" in
+    start) apply "$(cat "$STATE/wallpaper" 2>/dev/null || echo logo)" ;;
+    wallpapers) names ;;
+    wallpaper)
+        mapfile -t all < <(names); pick=${2:-}
+        if [ -z "$pick" ]; then
+            now=$(cat "$STATE/wallpaper" 2>/dev/null || echo logo); pick=${all[0]}
+            for i in "${!all[@]}"; do [ "${all[i]}" = "$now" ] && pick=${all[(i + 1) % ${#all[@]}]}; done
+        fi
+        printf '%s\n' "${all[@]}" | grep -qxF -- "$pick" || { echo "No such wallpaper. Available: ${all[*]}" >&2; exit 1; }
+        echo "$pick" > "$STATE/wallpaper"; apply "$pick" ;;
+    power)
+        c=$(printf '%s\n' 'ロック  Lock' 'サスペンド  Suspend' 'ログオフ  Log off' '再起動  Restart' '電源を切る  Shut down' | fuzzel --dmenu -p 'Windows の終了  ' -l 5 -w 30) || exit 0
+        case "$c" in *Lock) swaylock -f ;; *Suspend) systemctl suspend ;; *Log\ off) niri msg action quit -s ;; *Restart) systemctl reboot ;; *Shut\ down) systemctl poweroff ;; esac ;;
+    *) sed -n '2s/^# //p' "$0" ;;
+esac

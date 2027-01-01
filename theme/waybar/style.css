@@ -1,0 +1,32 @@
+/* Windows 95 bevels: light from the top left, shadow at the bottom right. */
+* { font-family: "JF Dot Shinonome Gothic 16", "Liberation Sans", "Noto Sans CJK JP", "Symbols Nerd Font"; font-size: 16px; min-height: 0; border: none; border-radius: 0; text-shadow: none; box-shadow: none; }
+window#waybar { background: #c0c0c0; color: #000000; border-bottom: 1px solid #000000; box-shadow: inset 0 1px #ffffff, inset 0 -1px #808080; }
+#custom-start, #workspaces button, #taskbar button, #custom-power {
+  background: #c0c0c0; color: #000000; padding: 0 8px; margin: 3px 1px;
+  border: 1px solid; border-color: #ffffff #000000 #000000 #ffffff;
+  box-shadow: inset -1px -1px #808080, inset 1px 1px #dfdfdf;
+}
+#custom-start { font-weight: bold; margin-left: 3px; margin-right: 6px; padding: 0 7px 0 32px; background: #c0c0c0 url("@DIR@/waybar/start.png") no-repeat 4px center; }
+#custom-start:hover { background-image: url("@DIR@/waybar/start.png"); background-repeat: no-repeat; background-position: 4px center; }
+#workspaces { margin-right: 6px; }
+#workspaces button { min-width: 10px; padding: 0 6px; }
+#taskbar button { min-width: 120px; margin: 3px 2px; }
+#custom-start:hover, #workspaces button:hover, #taskbar button:hover, #custom-power:hover { background: #cccccc; color: #000000; }
+#workspaces button.active, #taskbar button.active {
+  background: #dcdcdc; font-weight: bold; border-color: #000000 #ffffff #ffffff #000000;
+  box-shadow: inset 1px 1px #808080;
+}
+#workspaces button.urgent { background: #000080; color: #ffffff; }
+/* Sunken area on the right */
+#cpu, #memory, #temperature, #pulseaudio, #bluetooth, #network, #power-profiles-daemon, #battery, #tray, #custom-clock {
+  padding: 0 7px; margin: 4px 1px; border: 1px solid; border-color: #808080 #ffffff #ffffff #808080;
+}
+#temperature.critical, #network.disconnected { color: #a00000; }
+#pulseaudio.muted { color: #808080; }
+#power-profiles-daemon.performance { color: #a00000; }
+#custom-power { margin: 3px 3px 3px 4px; }
+tooltip { background: #ffffe1; border: 1px solid #000000; }
+tooltip label { color: #000000; }
+menu { background: #c0c0c0; color: #000000; border: 1px solid #000000; }
+menuitem:hover { background: #000080; color: #ffffff; }
+#battery.critical:not(.charging) { background: #a00000; color: #ffffff; }

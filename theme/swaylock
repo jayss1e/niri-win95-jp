@@ -1,0 +1,27 @@
+scaling=fill
+font=JF Dot Shinonome Gothic 16
+indicator-radius=80
+indicator-thickness=10
+indicator-caps-lock
+show-failed-attempts
+ignore-empty-password
+color=008080
+inside-color=c0c0c0
+inside-clear-color=c0c0c0
+inside-ver-color=dfdfdf
+inside-wrong-color=c0c0c0
+ring-color=000080
+ring-clear-color=808080
+ring-ver-color=1084d0
+ring-wrong-color=ff0000
+key-hl-color=00ffff
+bs-hl-color=ffff00
+line-color=000000
+line-clear-color=000000
+line-ver-color=000000
+line-wrong-color=000000
+separator-color=00000000
+text-color=000000
+text-clear-color=000000
+text-ver-color=000080
+text-wrong-color=c00000

@@ -1,0 +1,19 @@
+// Windows 95 JP look for niri. Included at the end of your config.kdl, your keybindings stay the same.
+layout {
+    border {
+        on
+        width 4
+        active-color "#000080"
+        inactive-color "#808080"
+        urgent-color "#ffb52e"
+    }
+    insert-hint { color "#1084d080"; }
+    tab-indicator { active-color "#000080"; inactive-color "#808080"; }
+}
+overview { backdrop-color "#008080"; }
+animations {
+    window-open { duration-ms 90; curve "linear"; }
+    window-close { duration-ms 70; curve "linear"; }
+}
+window-rule { geometry-corner-radius 0; }
+spawn-at-startup "@DIR@/bin/win95-jp" "start"
